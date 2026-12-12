@@ -697,6 +697,7 @@ $('#ex-delete').addEventListener('click', async () => {
   } catch (err) { toast('지우지 못했어요: ' + errMsg(err)); }
 });
 $('#ex-pending-open').addEventListener('click', () => go('review'));
+$('#btn-gallery').addEventListener('click', () => { Cam.attachTo = null; $('#file-album').click(); });
 $('#btn-shoot').addEventListener('click', () => {
   Cam.mode = 'work';
   Cam.lastId = null;
@@ -856,8 +857,16 @@ $('#file-album').addEventListener('change', async (e) => {
       Cam.lastId = item.id;
     } catch (err) { toast(errMsg(err)); }
   }
-  if (files.length) { setCamMode('work'); drawStrip(); toast(`${files.length}장을 작품으로 넣었어요. 확인 화면에서 설명판으로 바꿀 수 있어요.`); }
-  if (current === 'review') renderReview();
+  if (!files.length) return;
+  if (current === 'exhibition') {           // 전시 화면의 '갤러리에서' → 바로 확인 화면
+    go('review');
+    toast(`${files.length}장을 넣었어요. 설명판 사진은 '설명판으로'를 눌러 앞 작품에 붙이세요.`, 4000);
+  } else if (current === 'review') {
+    renderReview();
+  } else {
+    setCamMode('work'); drawStrip();
+    toast(`${files.length}장을 작품으로 넣었어요. 확인 화면에서 설명판으로 바꿀 수 있어요.`);
+  }
 });
 
 // ---------------------------------------------------------------------
@@ -879,6 +888,16 @@ function renderReview() {
     $('[data-act="swap"]', li).addEventListener('click', async () => {
       [t.work, t.label] = [t.label, t.work];
       await Tray.put(t);
+      renderReview();
+    });
+    // 앞 작품에 설명판이 없으면, 이 사진을 그 설명판으로 합칠 수 있다 (갤러리에서 불러온 뒤에 쓰기 좋다)
+    const prev = items[i - 1];
+    const merge = $('[data-act="merge"]', li);
+    merge.hidden = !(prev && !prev.label && !t.label);
+    merge.addEventListener('click', async () => {
+      prev.label = t.work;
+      await Tray.put(prev);
+      await Tray.remove(t.id);
       renderReview();
     });
     $('[data-act="remove"]', li).addEventListener('click', async () => {

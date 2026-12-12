@@ -494,8 +494,8 @@ details[open] > summary.block-title::after { content: "−"; }
 .quotes li small { display: block; margin-top: 4px; }
 
 /* ---------- 토스트 / 부팅 ---------- */
-.toast { position: fixed; left: 50%; bottom: calc(var(--safe-b) + 92px); z-index: 50; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 10px 16px; border: var(--line) solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--cream); box-shadow: 3px 3px 0 var(--yellow); font-size: 15px; font-weight: 700; text-align: center; animation: toastIn .2s ease-out; }
-@keyframes toastIn { from { transform: translate(-50%, 10px); opacity: 0; } }
+.toast { position: fixed; left: 50%; top: calc(var(--safe-t) + 14px); z-index: 50; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 10px 16px; border: var(--line) solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--cream); box-shadow: 3px 3px 0 var(--yellow); font-size: 15px; font-weight: 700; text-align: center; animation: toastIn .2s ease-out; }
+@keyframes toastIn { from { transform: translate(-50%, -10px); opacity: 0; } }
 .boot { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: var(--cream); }
 .boot .logo-badge { animation: wob 1s ease-in-out infinite alternate; }
 @keyframes wob { to { transform: rotate(6deg) scale(1.05); } }
@@ -525,3 +525,9 @@ details[open] > summary.block-title::after { content: "−"; }
 .acct-danger { margin-top: 18px; padding: 12px 14px; border: 2px dashed var(--red); border-radius: var(--radius-sm); }
 .acct-danger summary { cursor: pointer; font-weight: 800; color: var(--red); }
 .acct-danger p { margin: 10px 0 12px; font-size: 14px; }
+
+/* 전시 화면 아래: 찍기 + 갤러리 */
+.dock-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+.btn-gallery { background: var(--paper); }
+/* 확인 화면: 앞 작품의 설명판으로 합치기 */
+.review-merge { grid-column: 1 / -1; order: -1; justify-self: start; margin: -2px 0 2px; padding: 4px 12px; border: 2px solid var(--blue); border-radius: 99px; background: #E3ECF8; color: var(--blue); font-size: 13px; font-weight: 800; }

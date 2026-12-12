@@ -204,12 +204,15 @@
   <h3 class="section-title">작품 <span id="ex-work-count" class="count">0</span></h3>
   <ul id="ex-works" class="photo-grid" aria-label="이 전시의 작품"></ul>
   <div id="ex-works-empty" class="empty empty-small" hidden>
-    <p>마음에 든 작품 앞에서<br /><b>작품과 설명판</b>을 찍어 보세요.</p>
+    <p>마음에 든 작품 앞에서 <b>작품과 설명판</b>을 찍거나,<br />다녀온 뒤 <b>갤러리에서</b> 불러오세요.</p>
   </div>
 
-  <div class="bottom-dock">
-    <button type="button" class="btn btn-primary btn-block btn-big" id="btn-shoot">
+  <div class="bottom-dock dock-row">
+    <button type="button" class="btn btn-primary btn-big" id="btn-shoot">
       <svg><use href="#i-camera"/></svg> 작품 찍기
+    </button>
+    <button type="button" class="btn btn-big btn-gallery" id="btn-gallery">
+      <svg><use href="#i-album"/></svg> 갤러리에서
     </button>
   </div>
 </section>
@@ -316,9 +319,11 @@
     <button type="button" class="cam-skip" id="cam-skip" hidden>설명판 건너뛰고 다음 작품</button>
   </footer>
 
-  <input type="file" id="file-native" accept="image/*" capture="environment" hidden />
-  <input type="file" id="file-album" accept="image/*" multiple hidden />
 </section>
+
+<!-- 사진 고르기 (어느 화면에서든 연다) -->
+<input type="file" id="file-native" accept="image/*" capture="environment" hidden />
+<input type="file" id="file-album" accept="image/*" multiple hidden />
 
 <!-- ============ 6. 확인 후 한 번에 등록 ============ -->
 <section id="screen-review" class="screen page" hidden>
@@ -327,7 +332,7 @@
     <h2 class="pagebar-title">찍은 작품 <span id="review-count" class="count">0</span></h2>
     <button type="button" class="icon-btn" id="review-more" aria-label="더 찍기"><svg><use href="#i-camera"/></svg></button>
   </header>
-  <p class="hint review-hint">설명판은 바로 앞 작품에 붙어요. 잘못 붙었으면 ⇄로 바꾸세요.</p>
+  <p class="hint review-hint">설명판 사진은 <b>설명판으로</b>를 눌러 바로 앞 작품에 붙이세요. 작품과 설명판이 뒤바뀌었으면 ⇄로 바꾸세요.</p>
   <ol id="review-list" class="review-list"></ol>
 
   <div class="bottom-dock dock-stack">
@@ -553,6 +558,7 @@
     <span class="review-no"></span>
     <div class="review-shot review-work"><img alt="작품" /><span>작품</span></div>
     <div class="review-shot review-label"><img alt="설명판" hidden /><button type="button" class="review-add-label">+ 설명판</button><span>설명판</span></div>
+    <button type="button" class="review-merge" data-act="merge" hidden>↑ 앞 작품의 설명판으로</button>
     <div class="review-actions">
       <button type="button" class="icon-btn icon-btn-small" data-act="swap" aria-label="작품과 설명판 바꾸기"><svg><use href="#i-swap"/></svg></button>
       <button type="button" class="icon-btn icon-btn-small" data-act="remove" aria-label="이 작품 빼기"><svg><use href="#i-trash"/></svg></button>
