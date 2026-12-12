@@ -49,9 +49,9 @@ vercel.json  package.json  .gitignore  .env.example  README.md
 | `SUPABASE_KEY` | publishable key |
 | `SEOUL_API_KEY` | (선택) |
 | `DATA_GO_KR_KEY` | (선택) |
-| `DAILY_AI_LIMIT` | (선택) 계정당 하루 AI 호출 수, 기본 30 |
-| `GLOBAL_DAILY_AI_LIMIT` | (선택) 모든 계정을 합친 하루 AI 호출 수, 기본 500. 0이면 없음 |
 | `ALLOWED_EMAILS` | (선택) 쉼표로 구분. 비우면 모든 계정 허용 |
+
+하루 AI 한도(계정당 30회, 전체 500회)는 환경 변수가 아니라 Supabase **Table Editor → app_settings** 표의 value로 바꾼다. 사용자가 한도를 건드릴 수 없게 DB 안에만 둔다.
 
 4. Deploy. 환경 변수를 바꾼 뒤에는 **Redeploy**해야 반영된다.
 5. 휴대폰으로 배포 주소(https://….vercel.app)를 열고 공유 → **홈 화면에 추가**하면 앱처럼 쓴다.
@@ -69,7 +69,7 @@ vercel.json  package.json  .gitignore  .env.example  README.md
 | 비밀번호 | Supabase가 해시로 저장. 가입 시 8자 이상, 쉬운 비밀번호 거절 |
 | 악성 스크립트(XSS) | 화면에 넣는 글은 모두 textContent. 링크는 http(s)만(DB 제약). CSP 헤더로 허용한 곳의 스크립트만 실행 |
 | 남의 사이트에 끼워 넣기(클릭재킹) | `frame-ancestors 'none'`, `X-Frame-Options: DENY` |
-| 봇 대량 가입으로 Gemini 사용량 고갈 | 계정당 하루 30회 + 전체 하루 500회 한도 |
+| 봇 대량 가입으로 Gemini 사용량 고갈 | 계정당 하루 30회 + 전체 하루 500회 한도. 한도 값은 사용자가 못 읽는 app_settings 표에만 있음 |
 | 저장 공간 채우기 | 파일당 5MB, 이미지·녹음 형식만, 계정당 파일 3000개 |
 | 개인정보 | 가입 시 'Gemini로 전송·구글 서비스 개선에 쓰일 수 있음' 동의, [계정] → 계정 삭제로 기록·파일 전부 삭제 |
 | 서버 함수 악용 | 로그인 토큰 확인 후에만 동작, 사진 경로는 본인 폴더만, 사진은 사용자 토큰으로 받아 버킷 정책이 한 번 더 확인 |
@@ -103,7 +103,7 @@ vercel.json  package.json  .gitignore  .env.example  README.md
 | "AI가 지금 바빠요" | 무료 Gemini의 분당 한도. 1분 뒤 다시 |
 | 카메라 대신 "휴대폰 카메라로 한 장씩" | 카메라 권한 거부 또는 HTTP 주소. 설정 → 사이트 권한 |
 | 녹음 버튼이 권한 오류 | 아이폰: 설정 → Safari → 마이크 / 갤럭시: 주소창 자물쇠 → 권한 |
-| "전체 AI 사용량이 다 찼어요" | `GLOBAL_DAILY_AI_LIMIT` 올리기 (무료 Gemini 하루 한도 안에서) |
+| "전체 AI 사용량이 다 찼어요" | app_settings 표의 `global_daily_ai_limit` 올리기 (무료 Gemini 하루 한도 안에서) |
 | 화면이 하얗고 콘솔에 CSP 오류 | `vercel.json`의 Content-Security-Policy에 막힌 주소 추가 |
 | 전시 검색이 비어 있음 | Vercel → Logs에서 `[exhibitions]` 줄 확인 (키 승인 대기, 키 형식) |
 
