@@ -1,7 +1,7 @@
 -- =====================================================================
 -- 전시 다이어리 · 01_tables.sql  (PRD v2)
 -- 표 3개(exhibitions, artworks, ai_usage) + RLS
--- + 함수 bump_ai_usage(하루 한도) · delete_my_account(탈퇴) · my_file_count(파일 수 한도)
+-- + 표 app_settings(한도 값) + 함수 bump_ai_usage(하루 한도) · delete_my_account(탈퇴) · my_file_count(파일 수 한도)
 -- + 비공개 버킷(art-photos: 사진·녹음) + 버킷 정책
 -- Supabase 대시보드 → SQL Editor → 전체 붙여넣기 → Run
 -- 여러 번 실행해도 안전하다. 예전 버전(v1)을 이미 실행했어도 그대로 다시 실행하면 된다.
@@ -127,29 +127,44 @@ create policy "ai_usage_read_own" on public.ai_usage
   using ((select auth.uid()) = user_id);
 
 -- ---------------------------------------------------------------------
--- 6) 함수: 오늘 호출 수를 1 올리고 새 값을 돌려준다.
---    계정 한도(p_limit)에 닿았으면 -1, 전체 한도(p_global, 0이면 없음)에 닿았으면 -2.
---    (봇이 계정을 많이 만들어도 전체 한도에서 멈춘다)
---    서버 함수가 로그인 토큰으로 부른다. 자기 행만 바꾼다.
+-- 6) AI 사용량 한도
+--    한도 값은 app_settings 표에만 있고, 사용자는 이 표를 읽지도 바꾸지도 못한다.
+--    (함수에 한도를 인자로 받으면 사용자가 직접 불러 큰 값을 넣을 수 있어서 인자를 없앴다)
+--    한도를 바꾸려면 Supabase → Table Editor → app_settings 에서 value를 고친다.
 -- ---------------------------------------------------------------------
+create table if not exists public.app_settings (
+  key   text primary key,
+  value integer not null
+);
+alter table public.app_settings enable row level security;   -- 정책 없음 = 아무도 못 읽음
+revoke all on public.app_settings from anon, authenticated;
+insert into public.app_settings (key, value) values
+  ('daily_ai_limit', 30),          -- 계정당 하루
+  ('global_daily_ai_limit', 500)   -- 모든 계정 합쳐 하루 (0이면 없음)
+on conflict (key) do nothing;
+
+-- 오늘 호출 수를 1 올리고 새 값을 돌려준다.
+-- 계정 한도에 닿았으면 -1, 전체 한도에 닿았으면 -2. 서버 함수가 로그인 토큰으로 부른다.
 drop function if exists public.bump_ai_usage(integer);
-create or replace function public.bump_ai_usage(p_limit integer, p_global integer default 0)
+drop function if exists public.bump_ai_usage(integer, integer);
+create or replace function public.bump_ai_usage()
 returns integer
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  uid   uuid := auth.uid();
-  today date := (now() at time zone 'Asia/Seoul')::date;
-  n     integer;
+  uid      uuid := auth.uid();
+  today    date := (now() at time zone 'Asia/Seoul')::date;
+  lim      integer := coalesce((select value from public.app_settings where key = 'daily_ai_limit'), 30);
+  glob     integer := coalesce((select value from public.app_settings where key = 'global_daily_ai_limit'), 500);
+  n        integer;
 begin
   if uid is null then
     raise exception 'not signed in';
   end if;
 
-  if coalesce(p_global, 0) > 0
-     and (select coalesce(sum(u.count), 0) from public.ai_usage u where u.day = today) >= p_global then
+  if glob > 0 and (select coalesce(sum(u.count), 0) from public.ai_usage u where u.day = today) >= glob then
     return -2;
   end if;
 
@@ -159,15 +174,15 @@ begin
 
   update public.ai_usage
      set count = count + 1
-   where user_id = uid and day = today and count < greatest(p_limit, 0)
+   where user_id = uid and day = today and count < lim
   returning count into n;
 
   return coalesce(n, -1);
 end;
 $$;
 
-revoke all on function public.bump_ai_usage(integer, integer) from public, anon;
-grant execute on function public.bump_ai_usage(integer, integer) to authenticated;
+revoke all on function public.bump_ai_usage() from public, anon;
+grant execute on function public.bump_ai_usage() to authenticated;
 
 -- 계정 삭제: 내 auth 사용자 행을 지우면 전시·작품·사용량이 CASCADE로 함께 지워진다.
 -- 사진·녹음 파일은 화면이 먼저 지운다 (Storage 파일은 SQL로 지우지 않는다).

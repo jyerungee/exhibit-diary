@@ -11,9 +11,7 @@ export const CONFIG = {
   supabaseKey: env('SUPABASE_KEY'),
   geminiKey: env('GEMINI_API_KEY'),
   geminiModel: env('GEMINI_MODEL', 'gemini-3.6-flash') || 'gemini-3.6-flash',
-  dailyLimit: Math.max(1, parseInt(env('DAILY_AI_LIMIT', '30'), 10) || 30),
-  // 모든 계정을 합친 하루 한도. 봇이 계정을 많이 만들어도 여기서 멈춘다. 0이면 없음.
-  globalLimit: Math.max(0, parseInt(env('GLOBAL_DAILY_AI_LIMIT', '500'), 10) || 0),
+  // 하루 한도 값은 DB(app_settings 표)에 있다. 사용자가 바꿀 수 없게 하려고 서버에서 넘기지 않는다.
   allowedEmails: env('ALLOWED_EMAILS').split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
   bucket: 'art-photos',
 };
@@ -88,7 +86,7 @@ export async function useQuota(user) {
       Authorization: `Bearer ${user.token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ p_limit: CONFIG.dailyLimit, p_global: CONFIG.globalLimit }),
+    body: '{}',
   }, 10000);
   if (!r.ok) {
     console.error('[api] bump_ai_usage', r.status, await r.text().catch(() => ''));
@@ -99,9 +97,9 @@ export async function useQuota(user) {
     throw new HttpError(429, '오늘은 전체 AI 사용량이 다 찼어요. 내일 다시 쓸 수 있어요.', 'quota_global');
   }
   if (typeof n !== 'number' || n < 0) {
-    throw new HttpError(429, `오늘 AI 사용량(${CONFIG.dailyLimit}회)을 다 썼어요. 내일 다시 쓸 수 있어요.`, 'quota');
+    throw new HttpError(429, '오늘 AI 사용량을 다 썼어요. 내일 다시 쓸 수 있어요.', 'quota');
   }
-  return { used: n, limit: CONFIG.dailyLimit };
+  return { used: n };
 }
 
 // ---------------------------------------------------------------------

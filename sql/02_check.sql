@@ -33,11 +33,12 @@ with checks as (
                    and contype = 'f' and confdeltype = 'c')
   union all
   select 6, '함수 3개(사용량·탈퇴·파일 수) 있음 + 로그인 사용자만 실행',
-         to_regprocedure('public.bump_ai_usage(integer,integer)') is not null
+         to_regprocedure('public.bump_ai_usage()') is not null
          and to_regprocedure('public.delete_my_account()') is not null
          and to_regprocedure('public.my_file_count()') is not null
-         and has_function_privilege('authenticated', 'public.bump_ai_usage(integer,integer)', 'execute')
-         and not has_function_privilege('anon', 'public.bump_ai_usage(integer,integer)', 'execute')
+         and has_function_privilege('authenticated', 'public.bump_ai_usage()', 'execute')
+         and not has_function_privilege('anon', 'public.bump_ai_usage()', 'execute')
+         and not has_table_privilege('authenticated', 'public.app_settings', 'select')
          and not has_function_privilege('anon', 'public.delete_my_account()', 'execute')
   union all
   select 7, 'ai_usage는 화면에서 읽기만 (쓰기 권한 없음)',
