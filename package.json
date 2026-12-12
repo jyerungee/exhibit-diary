@@ -1,0 +1,13 @@
+{
+  "name": "exhibit-diary",
+  "version": "2.0.0",
+  "private": true,
+  "description": "혼자 보는 전시의 도슨트 — Supabase + Vercel + Gemini",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

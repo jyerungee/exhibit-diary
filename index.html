@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>전시 다이어리</title>
+  <meta name="description" content="혼자 보는 전시의 도슨트 — 작품을 찍으면 해설과 감상 질문을 주고, 내 감상을 쌓아 둔다." />
+  <meta name="theme-color" content="#F6F0E1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="전시 다이어리" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ 아이콘 묶음 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></symbol>
+    <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7"/><rect x="16" y="14" width="5" height="7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><rect x="7" y="7" width="10" height="10"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4M8 12l-3 3a3 3 0 0 0 4 4l3-3M16 12l3-3a3 3 0 0 0-4-4l-3 3"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 멤피스 배경 ============ -->
+<div class="memphis" aria-hidden="true">
+  <svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice">
+    <circle cx="340" cy="90" r="38" class="m-fill m-yellow"/>
+    <path d="M30 160 l40 -70 l40 70z" class="m-line"/>
+    <path d="M250 300 q15 -20 30 0 t30 0 t30 0 t30 0" class="m-line"/>
+    <rect x="40" y="420" width="46" height="46" transform="rotate(18 63 443)" class="m-fill m-blue"/>
+    <circle cx="330" cy="540" r="24" class="m-line"/>
+    <path d="M300 690 l26 -45 l26 45z" class="m-fill m-red"/>
+    <path d="M20 760 q15 -20 30 0 t30 0 t30 0" class="m-line"/>
+    <g class="m-dots"><circle cx="180" cy="120" r="3"/><circle cx="196" cy="120" r="3"/><circle cx="212" cy="120" r="3"/><circle cx="180" cy="136" r="3"/><circle cx="196" cy="136" r="3"/><circle cx="212" cy="136" r="3"/></g>
+    <g class="m-dots"><circle cx="120" cy="620" r="3"/><circle cx="136" cy="620" r="3"/><circle cx="152" cy="620" r="3"/><circle cx="120" cy="636" r="3"/><circle cx="136" cy="636" r="3"/><circle cx="152" cy="636" r="3"/></g>
+    <path d="M350 820 l20 20 M370 820 l-20 20" class="m-line"/>
+    <circle cx="90" cy="300" r="10" class="m-fill m-green"/>
+  </svg>
+</div>
+
+<!-- ============ 1. 로그인 ============ -->
+<section id="screen-login" class="screen login" hidden>
+  <div class="login-hero">
+    <div class="logo-badge" aria-hidden="true"><svg><use href="#i-frame"/></svg></div>
+    <h1 class="logo-title">전시<br />다이어리</h1>
+    <p class="logo-sub">혼자 보는 전시의 도슨트.<br />찍으면 해설, 말하면 감상.</p>
+  </div>
+
+  <form id="login-form" class="card login-card" novalidate>
+    <div class="seg" role="tablist" aria-label="로그인 또는 가입">
+      <button type="button" class="seg-btn is-on" data-auth-mode="login" role="tab" aria-selected="true">로그인</button>
+      <button type="button" class="seg-btn" data-auth-mode="signup" role="tab" aria-selected="false">가입</button>
+    </div>
+    <label class="field">
+      <span class="field-label">이메일</span>
+      <input id="login-email" type="email" inputmode="email" autocomplete="email" required placeholder="me@example.com" />
+    </label>
+    <label class="field">
+      <span class="field-label">비밀번호 <small id="pw-hint">8자 이상</small></span>
+      <input id="login-password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••" />
+    </label>
+    <label class="consent" id="consent-row" hidden>
+      <input type="checkbox" id="login-consent" />
+      <span>작품·설명판 사진, 음성 답변, 내가 쓴 글이 해설과 받아쓰기를 위해 <b>Google Gemini(무료)</b>로 보내지고, 구글의 서비스 개선에 쓰일 수 있다는 데 동의해요. 사람 얼굴은 찍지 않을게요.</span>
+    </label>
+    <p id="login-error" class="form-error" role="alert" hidden></p>
+    <button id="login-submit" type="submit" class="btn btn-primary btn-block">로그인</button>
+    <p class="login-note">기록은 내 계정에서만 보여요.</p>
+  </form>
+</section>
+
+<!-- ============ 2. 앱 (탭 3개) ============ -->
+<div id="app" class="app" hidden>
+
+  <header class="topbar">
+    <h1 class="topbar-title" id="topbar-title">나의 전시</h1>
+    <button id="btn-account" class="icon-btn" type="button" aria-label="계정">
+      <svg><use href="#i-logout"/></svg>
+    </button>
+  </header>
+
+  <main class="views">
+    <!-- 2-1. 전시 목록 -->
+    <section id="view-exhibitions" class="view" data-title="나의 전시">
+      <div class="year-strip">
+        <div class="stat-chip"><b id="ex-count-year">0</b><span>올해 본 전시</span></div>
+        <div class="stat-chip"><b id="ex-count-works">0</b><span>남긴 작품</span></div>
+      </div>
+      <div id="pending-banner" class="banner banner-yellow" hidden>
+        <svg><use href="#i-camera"/></svg>
+        <span>등록 안 된 사진 <b id="pending-count">0</b>점이 있어요</span>
+        <button type="button" class="btn btn-small" id="btn-pending-open">이어서 등록</button>
+      </div>
+      <ul id="exhibition-list" class="ex-list" aria-label="전시 목록"></ul>
+      <div id="ex-empty" class="empty" hidden>
+        <div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p><b>아직 기록한 전시가 없어요.</b><br />오늘 본 전시를 남겨 볼까요?</p>
+      </div>
+    </section>
+
+    <!-- 2-2. 달력 -->
+    <section id="view-calendar" class="view" data-title="관람 달력" hidden>
+      <div class="year-switch">
+        <button type="button" class="icon-btn" id="cal-prev" aria-label="이전 해"><svg><use href="#i-left"/></svg></button>
+        <h2 id="cal-year" class="year-big">2026</h2>
+        <button type="button" class="icon-btn" id="cal-next" aria-label="다음 해"><svg><use href="#i-right"/></svg></button>
+      </div>
+      <p class="cal-summary"><b id="cal-count">0</b>개의 전시를 봤어요</p>
+      <button type="button" id="btn-year-review" class="btn btn-blue btn-block">
+        <svg><use href="#i-spark"/></svg> 한 해 돌아보기
+      </button>
+      <ol id="cal-months" class="months" aria-label="월별 전시"></ol>
+    </section>
+
+    <!-- 2-3. 작품 모아 보기 -->
+    <section id="view-works" class="view" data-title="작품 모아 보기" hidden>
+      <div class="works-tools">
+        <label class="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="works-search" type="search" placeholder="제목·작가 검색" enterkeyhint="search" />
+        </label>
+        <div class="chips" role="group" aria-label="필터">
+          <button type="button" class="chip is-on" data-works-filter="all">전체</button>
+          <button type="button" class="chip" data-works-filter="fav"><svg><use href="#i-heart"/></svg> 좋아요</button>
+        </div>
+      </div>
+      <ul id="works-grid" class="photo-grid" aria-label="작품"></ul>
+      <div id="works-empty" class="empty" hidden><p>아직 남긴 작품이 없어요.</p></div>
+    </section>
+  </main>
+
+  <button id="fab-add-exhibition" class="fab" type="button" aria-label="전시 추가">
+    <svg><use href="#i-plus"/></svg><span>전시</span>
+  </button>
+
+  <nav class="tabbar" aria-label="메뉴">
+    <button type="button" class="tab is-on" data-tab="exhibitions"><svg><use href="#i-frame"/></svg><span>전시</span></button>
+    <button type="button" class="tab" data-tab="calendar"><svg><use href="#i-calendar"/></svg><span>달력</span></button>
+    <button type="button" class="tab" data-tab="works"><svg><use href="#i-grid"/></svg><span>작품</span></button>
+  </nav>
+</div>
+
+<!-- ============ 3. 전시 상세 ============ -->
+<section id="screen-exhibition" class="screen page" hidden>
+  <header class="pagebar">
+    <button type="button" class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-left"/></svg></button>
+    <div class="pagebar-actions">
+      <button type="button" class="icon-btn" id="ex-edit" aria-label="전시 수정"><svg><use href="#i-edit"/></svg></button>
+      <button type="button" class="icon-btn" id="ex-delete" aria-label="전시 삭제"><svg><use href="#i-trash"/></svg></button>
+    </div>
+  </header>
+
+  <article class="ex-hero card">
+    <div class="ex-hero-cover" id="ex-cover"></div>
+    <div class="ex-hero-body">
+      <h2 class="ex-hero-title" id="ex-title">전시명</h2>
+      <p class="meta"><svg><use href="#i-pin"/></svg><span id="ex-venue"></span></p>
+      <p class="meta"><svg><use href="#i-calendar"/></svg><span id="ex-date"></span><span id="ex-period" class="muted"></span></p>
+      <div class="stars" id="ex-stars" aria-label="별점"></div>
+      <p class="ex-memo" id="ex-memo"></p>
+      <a class="link-chip" id="ex-homepage" target="_blank" rel="noopener" hidden><svg><use href="#i-link"/></svg> 전시 홈페이지</a>
+    </div>
+  </article>
+
+  <div id="ex-pending" class="banner banner-yellow" hidden>
+    <svg><use href="#i-camera"/></svg>
+    <span>등록 안 된 사진 <b id="ex-pending-count">0</b>점</span>
+    <button type="button" class="btn btn-small" id="ex-pending-open">확인</button>
+  </div>
+
+  <h3 class="section-title">작품 <span id="ex-work-count" class="count">0</span></h3>
+  <ul id="ex-works" class="photo-grid" aria-label="이 전시의 작품"></ul>
+  <div id="ex-works-empty" class="empty empty-small" hidden>
+    <p>마음에 든 작품 앞에서<br /><b>작품과 설명판</b>을 찍어 보세요.</p>
+  </div>
+
+  <div class="bottom-dock">
+    <button type="button" class="btn btn-primary btn-block btn-big" id="btn-shoot">
+      <svg><use href="#i-camera"/></svg> 작품 찍기
+    </button>
+  </div>
+</section>
+
+<!-- ============ 4. 전시 추가/수정 시트 ============ -->
+<dialog id="sheet-exhibition" class="sheet">
+  <form id="exhibition-form" method="dialog" class="sheet-body" novalidate>
+    <header class="sheet-head">
+      <h2 id="sheet-ex-title">전시 기록</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기"><svg><use href="#i-x"/></svg></button>
+    </header>
+
+    <div class="ex-search" id="ex-search-box">
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="ex-search-input" type="search" placeholder="전시 이름으로 찾기 (예: 웨인 티보)" autocomplete="off" enterkeyhint="search" />
+      </label>
+      <p class="hint" id="ex-search-status">서울시·전국 공공 전시 정보에서 찾아요.</p>
+      <ul id="ex-search-results" class="search-results" aria-live="polite"></ul>
+      <button type="button" class="btn btn-ghost btn-small" id="ex-search-web" hidden>
+        <svg><use href="#i-globe"/></svg> 웹에서 찾기
+      </button>
+    </div>
+
+    <div class="divider"><span>또는 직접 입력</span></div>
+
+    <input type="hidden" id="f-source" value="manual" />
+    <input type="hidden" id="f-external-id" />
+    <input type="hidden" id="f-poster" />
+    <input type="hidden" id="f-homepage" />
+    <input type="hidden" id="f-period-start" />
+    <input type="hidden" id="f-period-end" />
+
+    <div id="f-picked" class="picked" hidden>
+      <div class="picked-poster" id="f-picked-poster"></div>
+      <div>
+        <p class="picked-source" id="f-picked-source"></p>
+        <p class="picked-period" id="f-picked-period"></p>
+      </div>
+      <button type="button" class="icon-btn" id="f-picked-clear" aria-label="검색 결과 지우기"><svg><use href="#i-x"/></svg></button>
+    </div>
+
+    <label class="field">
+      <span class="field-label">전시명 <em>필수</em></span>
+      <input id="f-title" type="text" required maxlength="200" placeholder="전시 이름" />
+    </label>
+    <label class="field">
+      <span class="field-label">장소</span>
+      <input id="f-venue" type="text" maxlength="200" placeholder="미술관·갤러리" />
+    </label>
+    <label class="field">
+      <span class="field-label">관람일</span>
+      <input id="f-date" type="date" required />
+    </label>
+    <div class="field">
+      <span class="field-label">별점</span>
+      <div class="star-input" id="f-rating" role="radiogroup" aria-label="별점">
+        <button type="button" data-star="1" aria-label="1점"><svg><use href="#i-star"/></svg></button>
+        <button type="button" data-star="2" aria-label="2점"><svg><use href="#i-star"/></svg></button>
+        <button type="button" data-star="3" aria-label="3점"><svg><use href="#i-star"/></svg></button>
+        <button type="button" data-star="4" aria-label="4점"><svg><use href="#i-star"/></svg></button>
+        <button type="button" data-star="5" aria-label="5점"><svg><use href="#i-star"/></svg></button>
+      </div>
+    </div>
+    <label class="field">
+      <span class="field-label">그날의 감상</span>
+      <textarea id="f-memo" rows="3" maxlength="5000" placeholder="나오면서 채워도 돼요"></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-primary btn-block" id="f-submit">저장</button>
+  </form>
+</dialog>
+
+<!-- ============ 5. 촬영 ============ -->
+<section id="screen-camera" class="screen camera" hidden>
+  <video id="cam-video" playsinline muted autoplay></video>
+  <canvas id="cam-canvas" hidden></canvas>
+  <div class="cam-flash" id="cam-flash"></div>
+
+  <header class="cam-top">
+    <button type="button" class="cam-icon" id="cam-close" aria-label="촬영 닫기"><svg><use href="#i-x"/></svg></button>
+    <div class="cam-mode" role="tablist" aria-label="찍을 종류">
+      <button type="button" class="cam-mode-btn is-on" data-cam-mode="work">작품</button>
+      <button type="button" class="cam-mode-btn" data-cam-mode="label">설명판</button>
+    </div>
+    <span class="cam-spacer"></span>
+  </header>
+
+  <p class="cam-hint" id="cam-hint">작품 전체가 들어오게 찍어 주세요</p>
+  <div class="cam-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="cam-fallback" id="cam-fallback" hidden>
+    <p>카메라를 바로 켤 수 없어요.<br />휴대폰 카메라로 한 장씩 찍을게요.</p>
+    <button type="button" class="btn btn-primary" id="cam-native"><svg><use href="#i-camera"/></svg> 카메라 열기</button>
+  </div>
+
+  <footer class="cam-bottom">
+    <ol class="cam-strip" id="cam-strip" aria-label="찍은 작품"></ol>
+    <div class="cam-controls">
+      <button type="button" class="cam-side" id="cam-album"><svg><use href="#i-album"/></svg><span>앨범</span></button>
+      <button type="button" class="shutter" id="cam-shutter" aria-label="찍기"><span></span></button>
+      <button type="button" class="cam-side cam-done" id="cam-done" disabled><svg><use href="#i-check"/></svg><span>완료 <b id="cam-done-count">0</b></span></button>
+    </div>
+    <button type="button" class="cam-skip" id="cam-skip" hidden>설명판 건너뛰고 다음 작품</button>
+  </footer>
+
+  <input type="file" id="file-native" accept="image/*" capture="environment" hidden />
+  <input type="file" id="file-album" accept="image/*" multiple hidden />
+</section>
+
+<!-- ============ 6. 확인 후 한 번에 등록 ============ -->
+<section id="screen-review" class="screen page" hidden>
+  <header class="pagebar">
+    <button type="button" class="icon-btn" id="review-back" aria-label="촬영으로"><svg><use href="#i-left"/></svg></button>
+    <h2 class="pagebar-title">찍은 작품 <span id="review-count" class="count">0</span></h2>
+    <button type="button" class="icon-btn" id="review-more" aria-label="더 찍기"><svg><use href="#i-camera"/></svg></button>
+  </header>
+  <p class="hint review-hint">설명판은 바로 앞 작품에 붙어요. 잘못 붙었으면 ⇄로 바꾸세요.</p>
+  <ol id="review-list" class="review-list"></ol>
+
+  <div class="bottom-dock dock-stack">
+    <button type="button" class="btn btn-ghost btn-block" id="review-save-album">
+      <svg><use href="#i-save"/></svg> 사진첩에도 저장
+    </button>
+    <button type="button" class="btn btn-primary btn-block btn-big" id="review-submit">
+      <span id="review-submit-label">0점 등록하고 해설 받기</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ 7. 작품 해설 카드 ============ -->
+<section id="screen-artwork" class="screen page artwork" hidden>
+  <header class="pagebar">
+    <button type="button" class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-left"/></svg></button>
+    <div class="pagebar-actions">
+      <button type="button" class="icon-btn fav-btn" id="aw-fav" aria-label="좋아요" aria-pressed="false"><svg><use href="#i-heart"/></svg></button>
+      <button type="button" class="icon-btn" id="aw-delete" aria-label="작품 삭제"><svg><use href="#i-trash"/></svg></button>
+    </div>
+  </header>
+
+  <figure class="aw-photo card" id="aw-photo">
+    <img id="aw-img" alt="작품 사진" />
+    <button type="button" class="aw-photo-toggle" id="aw-photo-toggle" hidden>설명판 보기</button>
+  </figure>
+
+  <section class="aw-id card">
+    <div class="aw-id-row">
+      <span class="badge" id="aw-confidence">확신 높음</span>
+      <button type="button" class="text-btn" id="aw-edit-id"><svg><use href="#i-edit"/></svg> 고치기</button>
+    </div>
+    <h2 class="aw-title" id="aw-title">제목</h2>
+    <p class="aw-artist"><span id="aw-artist">작가</span><span class="dot">·</span><span id="aw-year">연도</span></p>
+    <form id="aw-id-form" class="aw-id-form" hidden>
+      <input id="aw-my-title" type="text" maxlength="300" placeholder="제목" />
+      <input id="aw-my-artist" type="text" maxlength="300" placeholder="작가" />
+      <div class="row">
+        <button type="button" class="btn btn-ghost btn-small" id="aw-id-cancel">취소</button>
+        <button type="submit" class="btn btn-primary btn-small">저장</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="aw-status card" id="aw-status" hidden>
+    <span class="spinner" aria-hidden="true"></span>
+    <p id="aw-status-text">해설을 받는 중이에요</p>
+    <button type="button" class="btn btn-small" id="aw-status-retry" hidden>다시 해설</button>
+  </div>
+
+  <div class="listen-bar card" id="listen-bar">
+    <button type="button" class="btn btn-yellow" id="btn-listen"><svg><use href="#i-listen"/></svg> <span id="listen-label">해설 듣기</span></button>
+    <button type="button" class="icon-btn" id="btn-listen-stop" aria-label="듣기 멈춤" hidden><svg><use href="#i-stop"/></svg></button>
+    <span class="listen-tip">이어폰을 끼면 도슨트처럼 들려요</span>
+  </div>
+
+  <section class="card aw-block" id="aw-desc-block">
+    <h3 class="block-title">해설</h3>
+    <div id="aw-desc" class="aw-desc"></div>
+  </section>
+
+  <section class="card aw-block block-blue">
+    <h3 class="block-title">감상 포인트</h3>
+    <ol id="aw-points" class="points"></ol>
+  </section>
+
+  <section class="card aw-block block-red">
+    <h3 class="block-title">감상 질문 <small>말로 답해도 돼요</small></h3>
+    <ol id="aw-questions" class="questions"></ol>
+  </section>
+
+  <section class="card aw-block">
+    <h3 class="block-title">한 줄 감상</h3>
+    <p class="draft" id="aw-draft"></p>
+    <button type="button" class="text-btn" id="aw-use-draft">이 문장으로 시작하기</button>
+    <textarea id="aw-note" rows="2" maxlength="2000" placeholder="내 한 줄 감상"></textarea>
+  </section>
+
+  <details class="card aw-block" id="aw-label-block">
+    <summary class="block-title">설명판 번역</summary>
+    <div id="aw-label-text" class="aw-desc"></div>
+  </details>
+
+  <section class="card aw-block block-green" id="aw-chat-block">
+    <h3 class="block-title">도슨트에게 묻기</h3>
+    <ol id="aw-chat" class="chat"></ol>
+    <form id="aw-ask-form" class="ask">
+      <input id="aw-ask-input" type="text" maxlength="300" placeholder="왜 이 색을 썼을까요?" enterkeyhint="send" />
+      <button type="button" class="icon-btn mic-btn" id="aw-ask-mic" aria-label="말로 묻기"><svg><use href="#i-mic"/></svg></button>
+      <button type="submit" class="icon-btn icon-btn-dark" aria-label="묻기"><svg><use href="#i-send"/></svg></button>
+    </form>
+  </section>
+
+  <div class="aw-foot">
+    <button type="button" class="btn btn-ghost btn-block" id="aw-reexplain"><svg><use href="#i-refresh"/></svg> 다시 해설</button>
+    <p class="hint">내가 고친 제목·작가와 답은 다시 해설해도 그대로예요.</p>
+  </div>
+</section>
+
+<!-- ============ 8. 한 해 돌아보기 ============ -->
+<section id="screen-year" class="screen page year" hidden>
+  <header class="pagebar">
+    <button type="button" class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-left"/></svg></button>
+    <h2 class="pagebar-title">한 해 돌아보기</h2>
+    <span class="cam-spacer"></span>
+  </header>
+
+  <div class="yr-cover card">
+    <p class="yr-kicker">MY EXHIBITION YEAR</p>
+    <h2 class="yr-year" id="yr-year">2026</h2>
+    <div class="yr-shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="yr-stats">
+    <div class="tile tile-yellow"><b id="yr-ex">0</b><span>본 전시</span></div>
+    <div class="tile tile-blue"><b id="yr-works">0</b><span>남긴 작품</span></div>
+    <div class="tile tile-red"><b id="yr-favs">0</b><span>좋아요</span></div>
+    <div class="tile tile-green"><b id="yr-voice">0</b><span>말로 남긴 답</span></div>
+  </div>
+
+  <section class="card aw-block">
+    <h3 class="block-title">월별 관람</h3>
+    <div class="bars" id="yr-bars" role="img" aria-label="월별 관람 수"></div>
+    <p class="hint" id="yr-top-month"></p>
+  </section>
+
+  <section class="card aw-block">
+    <h3 class="block-title">가장 자주 간 곳</h3>
+    <ol class="rank" id="yr-places"></ol>
+  </section>
+
+  <section class="card aw-block">
+    <h3 class="block-title">별 다섯 개 전시</h3>
+    <ul class="mini-list" id="yr-best"></ul>
+  </section>
+
+  <section class="card aw-block">
+    <h3 class="block-title">좋아요한 작품</h3>
+    <ul class="photo-grid photo-grid-3" id="yr-fav-works"></ul>
+  </section>
+
+  <section class="card aw-block">
+    <h3 class="block-title">내가 남긴 한 줄</h3>
+    <ul class="quotes" id="yr-quotes"></ul>
+  </section>
+
+  <section class="card aw-block block-blue">
+    <h3 class="block-title">올해의 관람 취향</h3>
+    <p id="yr-taste" class="aw-desc muted">기록을 바탕으로 Gemini가 한 문단으로 정리해요.</p>
+    <button type="button" class="btn btn-blue btn-block" id="yr-taste-btn"><svg><use href="#i-spark"/></svg> 취향 요약 받기</button>
+  </section>
+</section>
+
+<!-- ============ 계정 ============ -->
+<dialog id="sheet-account" class="sheet">
+  <div class="sheet-body">
+    <header class="sheet-head">
+      <h2>내 계정</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <p class="acct-email" id="acct-email"></p>
+    <div class="acct-usage">
+      <span>오늘 쓴 AI</span><b id="acct-usage">-</b>
+    </div>
+    <p class="hint acct-note">해설·받아쓰기·묻기·취향 요약이 1회씩 세어져요. 한국 시간 자정에 다시 채워져요.</p>
+    <button type="button" class="btn btn-block" id="acct-logout"><svg><use href="#i-logout"/></svg> 로그아웃</button>
+    <details class="acct-danger">
+      <summary>계정 삭제</summary>
+      <p>전시·작품·사진·녹음·감상이 모두 지워지고 되돌릴 수 없어요. 이 휴대폰에 남은 '등록 안 된 사진'도 지워져요.</p>
+      <button type="button" class="btn btn-red btn-block" id="acct-delete"><svg><use href="#i-trash"/></svg> 내 계정과 기록 모두 삭제</button>
+    </details>
+  </div>
+</dialog>
+
+<!-- ============ 공용: 확인 창, 토스트, 로딩 ============ -->
+<dialog id="dlg-confirm" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <p id="dlg-confirm-text">정말 지울까요?</p>
+    <div class="row">
+      <button value="cancel" class="btn btn-ghost">취소</button>
+      <button value="ok" class="btn btn-red" id="dlg-confirm-ok">지우기</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="boot" class="boot" aria-hidden="true">
+  <div class="logo-badge"><svg><use href="#i-frame"/></svg></div>
+</div>
+
+<!-- ============ 템플릿 ============ -->
+<template id="tpl-ex-card">
+  <li class="ex-card card">
+    <button type="button" class="ex-card-btn">
+      <div class="ex-card-cover"></div>
+      <div class="ex-card-body">
+        <p class="ex-card-date"></p>
+        <h3 class="ex-card-title"></h3>
+        <p class="ex-card-venue"></p>
+        <div class="ex-card-foot">
+          <span class="stars stars-small"></span>
+          <span class="ex-card-count"></span>
+        </div>
+      </div>
+    </button>
+  </li>
+</template>
+
+<template id="tpl-photo">
+  <li class="photo">
+    <button type="button" class="photo-btn">
+      <img alt="" loading="lazy" />
+      <span class="photo-fav" hidden><svg><use href="#i-heart"/></svg></span>
+      <span class="photo-state" hidden></span>
+      <span class="photo-cap"></span>
+    </button>
+  </li>
+</template>
+
+<template id="tpl-review-item">
+  <li class="review-item card">
+    <span class="review-no"></span>
+    <div class="review-shot review-work"><img alt="작품" /><span>작품</span></div>
+    <div class="review-shot review-label"><img alt="설명판" hidden /><button type="button" class="review-add-label">+ 설명판</button><span>설명판</span></div>
+    <div class="review-actions">
+      <button type="button" class="icon-btn icon-btn-small" data-act="swap" aria-label="작품과 설명판 바꾸기"><svg><use href="#i-swap"/></svg></button>
+      <button type="button" class="icon-btn icon-btn-small" data-act="remove" aria-label="이 작품 빼기"><svg><use href="#i-trash"/></svg></button>
+    </div>
+    <p class="review-state" hidden></p>
+  </li>
+</template>
+
+<template id="tpl-question">
+  <li class="question">
+    <p class="q-text"></p>
+    <div class="q-answer">
+      <textarea rows="2" maxlength="2000" placeholder="내 생각"></textarea>
+      <div class="q-tools">
+        <button type="button" class="mic-btn rec-btn"><svg><use href="#i-mic"/></svg><span>말로 답하기</span></button>
+        <div class="rec-live" hidden><span class="rec-dot"></span><span class="rec-time">0:00</span><span class="rec-level"><i></i></span></div>
+        <button type="button" class="play-btn" hidden><svg><use href="#i-play"/></svg><span class="play-time"></span></button>
+        <button type="button" class="text-btn del-audio" hidden>녹음 지우기</button>
+      </div>
+      <p class="q-status hint" hidden></p>
+    </div>
+  </li>
+</template>
+
+<template id="tpl-search-item">
+  <li>
+    <button type="button" class="result">
+      <span class="result-poster"></span>
+      <span class="result-body">
+        <b class="result-title"></b>
+        <span class="result-meta"></span>
+        <span class="result-source"></span>
+      </span>
+    </button>
+  </li>
+</template>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
