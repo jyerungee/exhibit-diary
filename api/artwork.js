@@ -22,7 +22,8 @@ const DOCENT_SYSTEM = `너는 혼자 전시를 보는 성인 관람객 곁에 �
 [작품 알아보기 — 정확도가 가장 중요하다]
 1. 설명판 사진이 있으면 거기 적힌 제목·작가·연도를 가장 믿는다. 원어 제목은 "한국어 제목 (원제)"처럼 함께 적는다.
 2. 설명판이 없거나 안 읽히면, 사진만으로 누구나 아는 유명 작품이라고 확실할 때만 제목·작가를 채운다.
-3. 조금이라도 확실하지 않으면 title·artist·year를 빈 문자열로 두고 confidence는 "low"로 한다. 비슷해 보이는 작품 이름을 추측해서 넣지 않는다.
+3. 조금이라도 확실하지 않으면 title·artist·year를 빈 문자열로 두고 confidence는 "low"로 한다. 비슷해 보이는 작품 이름을 추측해서 넣지 않는다. 전시명에 작가 이름이 있으면 작가는 그 작가일 가능성이 높지만, 작품 제목은 설명판 없이 단정하지 않는다.
+3-1. 제목을 적을 때는 공식 제목을 빠짐없이 그대로 적는다(숫자·기호 포함). 공식 제목의 일부만 기억나면 제목을 비운다.
 4. confidence: 설명판과 일치하거나 매우 유명해서 틀릴 수 없으면 "high", 일부만 확인되면 "medium", 모르면 "low".
 5. identified_by: 설명판으로 알았으면 "label", 사진만으로 알아봤으면 "recognition", 모르면 "none".
 
@@ -103,7 +104,11 @@ async function explain(user, body) {
   if (!j || typeof j !== 'object') throw new HttpError(502, 'AI 답을 읽지 못했어요. 다시 해설을 눌러 주세요.', 'bad_json');
 
   const arr3 = (v) => (Array.isArray(v) ? v : []).map(s => clip(s, 300)).filter(Boolean).slice(0, 3);
-  const conf = ['high', 'medium', 'low'].includes(j.confidence) ? j.confidence : 'low';
+  let conf = ['high', 'medium', 'low'].includes(j.confidence) ? j.confidence : 'low';
+  const by = ['label', 'recognition', 'none'].includes(j.identified_by) ? j.identified_by : 'none';
+  // 설명판 없이 사진만으로 알아본 제목은 비슷한 다른 작품일 수 있어서 최고 '보통'까지만 준다
+  // (실사용에서 '35 Cent Masterworks'를 'Masterworks'로 적고 '확신 높음'을 준 일이 있었다)
+  if (!label && conf === 'high') conf = 'medium';
   let title = clip(j.title, 300), artist = clip(j.artist, 300);
   // 확신이 낮으면 이름을 보여 주지 않는다 (추측 금지 규칙을 서버에서 한 번 더)
   if (conf === 'low') { title = ''; artist = ''; }
@@ -112,7 +117,7 @@ async function explain(user, body) {
     title, artist,
     year: conf === 'low' ? '' : clip(j.year, 60),
     confidence: conf,
-    identified_by: ['label', 'recognition', 'none'].includes(j.identified_by) ? j.identified_by : 'none',
+    identified_by: by,
     description: clip(j.description, 3000),
     points: arr3(j.points),
     questions: arr3(j.questions),

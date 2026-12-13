@@ -1053,6 +1053,7 @@ async function renderArtwork() {
   $('#aw-artist').textContent = ar || '확실하지 않음';
   $('#aw-artist').classList.toggle('is-unknown', !ar);
   $('#aw-year').textContent = ai?.year || '연도 미상';
+  $('#aw-id-hint').hidden = !(ai && !mine && !ai.has_label && t);
   $('#aw-id-form').hidden = true;
 
   // 상태

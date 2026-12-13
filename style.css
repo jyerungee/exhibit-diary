@@ -531,3 +531,5 @@ details[open] > summary.block-title::after { content: "−"; }
 .btn-gallery { background: var(--paper); }
 /* 확인 화면: 앞 작품의 설명판으로 합치기 */
 .review-merge { grid-column: 1 / -1; order: -1; justify-self: start; margin: -2px 0 2px; padding: 4px 12px; border: 2px solid var(--blue); border-radius: 99px; background: #E3ECF8; color: var(--blue); font-size: 13px; font-weight: 800; }
+
+.aw-id-hint { margin-top: 6px; }
