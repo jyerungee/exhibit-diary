@@ -104,9 +104,9 @@ async function searchKcisa(q) {
   const to = new Date(now); to.setDate(to.getDate() + 200);
   // 공공데이터포털 키는 이미 인코딩된 값(%2B 등)일 수도 있어서, %가 있으면 그대로 쓴다.
   const key = DATA_KEY.includes('%') ? DATA_KEY : encodeURIComponent(DATA_KEY);
-  // 문화포털 가이드의 주소(nopenapi)를 먼저, 안 되면 공공데이터포털의 새 주소(cultureinfo/period2)를 쓴다.
+  // 기간별 목록(cultureinfo/period2). 예전 주소(nopenapi/rest/publicperformancedisplays)는
+  // 2026-12-13 실제 호출에서 '해당 오픈API 서비스가 없거나 폐기됨'으로 확인되어 뺐다.
   const urls = [
-    `https://apis.data.go.kr/B553457/nopenapi/rest/publicperformancedisplays/period?serviceKey=${key}&from=${ymd(from)}&to=${ymd(to)}&cPage=1&rows=40&keyword=${encodeURIComponent(q)}&sortStdr=1`,
     `https://apis.data.go.kr/B553457/cultureinfo/period2?serviceKey=${key}&PageNo=1&numOfrows=40&from=${ymd(from)}&to=${ymd(to)}&keyword=${encodeURIComponent(q)}`,
   ];
   try {
@@ -115,7 +115,7 @@ async function searchKcisa(q) {
       try {
         const r = await getWithTimeout(url);
         const t = await r.text();
-        console.log('[exhibitions] kcisa', url.split('?')[0], r.status, t.slice(0, 160).replace(/\s+/g, ' '));
+        if (!r.ok) console.error('[exhibitions] kcisa', r.status, t.slice(0, 160).replace(/\s+/g, ' '));
         if (r.ok && /<item>|"item"/i.test(t)) { text = t; break; }
         if (r.ok && !text) text = t;
       } catch (e) { console.error('[exhibitions] kcisa try', e.message); }
